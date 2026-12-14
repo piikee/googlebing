@@ -96,7 +96,7 @@ Five small client-side tools are published under `docs/`:
 - [SHA-256 file verifier](docs/download.html) — hash a local file and compare a checksum
 - [Software selection checklist](docs/softhub.html) — score a software candidate
 
-Each toolbox page has at most two related site links in a transparent “Related sites” section, plus the project footer. The project intentionally does not publish bulk outbound link lists.
+Every documentation page includes a small, transparent “Related sites” section with one or two related domain links from the current batch. The project intentionally does not publish bulk outbound link lists (currently 11 pages, 2 links per page, 22 links total).
 
 ## Documentation site
 
