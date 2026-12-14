@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>VideoObject JSON-LD generator — googlebing</title>
+  <meta name="description" content="Generate Schema.org VideoObject JSON-LD for video and movie pages, with required-field checks and copy-ready output.">
+  <link rel="canonical" href="https://piikee.github.io/googlebing/yinghua.html">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="site"><div class="wrap">
+  <a class="brand" href="index.html">google<span>bing</span></a>
+  <nav class="main">
+    <a href="index.html">Home</a>
+    <a href="google.html">Google</a>
+    <a href="bing.html">Bing</a>
+    <a href="indexnow.html">IndexNow</a>
+    <a href="site-audit.html">Audit tool</a>
+    <a href="toolbox.html" aria-current="page">Toolbox</a>
+  </nav>
+</div></header>
+<main class="wrap">
+  <div class="hero">
+    <h1>VideoObject JSON-LD generator</h1>
+    <p class="lead">Make a clean VideoObject structured-data block for a video detail page. Fill only what is true for the page; do not add ratings, reviews or durations that are not visible to users.</p>
+  </div>
+
+  <section>
+    <h2>Build JSON-LD</h2>
+    <div class="tool">
+      <label>Title <span class="muted">(required)</span><br><input id="v-name" type="text" placeholder="Example video title"></label>
+      <label>Description <span class="muted">(required)</span><br><textarea id="v-desc" rows="3" placeholder="What the video is about"></textarea></label>
+      <label>Thumbnail URL <span class="muted">(required)</span><br><input id="v-thumb" type="url" placeholder="https://example.com/thumb.jpg"></label>
+      <label>Upload date <span class="muted">(required, ISO 8601)</span><br><input id="v-date" type="datetime-local"></label>
+      <label>Content URL</label><br><input id="v-content" type="url" placeholder="https://example.com/video.mp4">
+      <label>Embed URL</label><br><input id="v-embed" type="url" placeholder="https://example.com/embed/123">
+      <label>Duration <span class="muted">(ISO 8601, e.g. PT4M30S)</span><br><input id="v-duration" type="text" placeholder="PT4M30S"></label>
+      <label>Publisher name</label><br><input id="v-publisher" type="text" placeholder="Example Media">
+      <div class="actions"><button class="button" id="v-build" type="button">Generate JSON-LD</button><button class="button secondary" id="v-copy" type="button">Copy</button></div>
+      <p id="v-status" class="muted"></p>
+      <pre id="v-out" aria-live="polite">Fill the form and click Generate JSON-LD.</pre>
+    </div>
+    <div class="notice">Google and Bing can use structured data to understand video content, but valid markup is not a ranking guarantee. Keep the JSON-LD consistent with the visible page.</div>
+  </section>
+
+  <section>
+    <h2>What the fields mean</h2>
+    <table>
+      <thead><tr><th>Field</th><th>Notes</th></tr></thead>
+      <tbody>
+        <tr><td><code>name</code></td><td>The visible video title.</td></tr>
+        <tr><td><code>description</code></td><td>A short, accurate summary, not keyword stuffing.</td></tr>
+        <tr><td><code>thumbnailUrl</code></td><td>A reachable image URL; 16:9 works well for most players.</td></tr>
+        <tr><td><code>uploadDate</code></td><td>ISO 8601 date/time with timezone when available.</td></tr>
+        <tr><td><code>duration</code></td><td>ISO 8601 duration such as <code>PT4M30S</code>.</td></tr>
+        <tr><td><code>contentUrl</code> / <code>embedUrl</code></td><td>Use the actual media or player URL; avoid placeholders.</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section>
+    <h2>Related sites</h2>
+    <p class="muted">Two demos from the video/content domain batch (external links).</p>
+    <ul>
+      <li><a href="https://www.yinghua1.xyz/" rel="noopener">www.yinghua1.xyz</a></li>
+      <li><a href="https://www.yinghua20.icu/" rel="noopener">www.yinghua20.icu</a></li>
+    </ul>
+    <p class="muted">Indexing note: run <a href="site-audit.html">the audit tool</a> and submit the canonical URL through Search Console / Bing Webmaster Tools.</p>
+  </section>
+</main>
+<footer class="site"><div class="wrap"><p><a href="toolbox.html">← Toolbox</a> · MIT licensed · <a href="https://github.com/piikee/googlebing">GitHub</a> · <a href="https://www.1hzzc.com/">1号蜘蛛池</a></p></div></footer>
+<script>
+(function () {
+  var $ = function (id) { return document.getElementById(id); };
+  function show(text) { $('v-out').textContent = text; }
+  $('v-build').addEventListener('click', function () {
+    var name = $('v-name').value.trim();
+    var desc = $('v-desc').value.trim();
+    var thumb = $('v-thumb').value.trim();
+    var date = $('v-date').value.trim();
+    var missing = [];
+    if (!name) missing.push('Title');
+    if (!desc) missing.push('Description');
+    if (!thumb) missing.push('Thumbnail URL');
+    if (!date) missing.push('Upload date');
+    if (missing.length) {
+      $('v-status').textContent = 'Missing required: ' + missing.join(', ');
+      show('Fill the required fields first.');
+      return;
+    }
+    var obj = { '@context': 'https://schema.org', '@type': 'VideoObject', name: name, description: desc, thumbnailUrl: thumb, uploadDate: date };
+    var content = $('v-content').value.trim();
+    var embed = $('v-embed').value.trim();
+    var duration = $('v-duration').value.trim();
+    var publisher = $('v-publisher').value.trim();
+    if (content) obj.contentUrl = content;
+    if (embed) obj.embedUrl = embed;
+    if (duration) obj.duration = duration;
+    if (publisher) obj.publisher = { '@type': 'Organization', name: publisher };
+    $('v-status').textContent = 'Generated locally. Validate with Google Rich Results Test / Bing URL Inspection.';
+    show(JSON.stringify(obj, null, 2));
+  });
+  $('v-copy').addEventListener('click', function () {
+    var text = $('v-out').textContent;
+    if (!text || text.indexOf('{') !== 0) { $('v-status').textContent = 'Generate JSON-LD first.'; return; }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function () { $('v-status').textContent = 'Copied.'; }, function () { $('v-status').textContent = 'Copy failed; select the output manually.'; });
+    } else { $('v-status').textContent = 'Clipboard unavailable; select the output manually.'; }
+  });
+})();
+</script>
+</body>
+</html>

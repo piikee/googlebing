@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Chinese name inspiration tool — googlebing</title>
+  <meta name="description" content="A lightweight Chinese name brainstorming tool that combines surnames and curated characters locally in the browser.">
+  <link rel="canonical" href="https://piikee.github.io/googlebing/quming.html">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="site"><div class="wrap">
+  <a class="brand" href="index.html">google<span>bing</span></a>
+  <nav class="main">
+    <a href="index.html">Home</a>
+    <a href="google.html">Google</a>
+    <a href="bing.html">Bing</a>
+    <a href="indexnow.html">IndexNow</a>
+    <a href="site-audit.html">Audit tool</a>
+    <a href="toolbox.html" aria-current="page">Toolbox</a>
+  </nav>
+</div></header>
+<main class="wrap">
+  <div class="hero">
+    <h1>Chinese name inspiration tool</h1>
+    <p class="lead">A small browser-only helper for brainstorming Chinese names. It combines common surnames with a curated character pool; it is inspiration, not a naming authority and not a guarantee of meaning, uniqueness or suitability.</p>
+  </div>
+
+  <section>
+    <h2>Generate name ideas</h2>
+    <div class="tool">
+      <label>Surname <span class="muted">(optional; leave blank for random)</span><br><input id="q-surname" type="text" placeholder="林 / 陈 / 周 ..."></label>
+      <label>Style<br><select id="q-style"><option value="neutral">Balanced / 中性</option><option value="soft">Gentle / 柔和</option><option value="bright">Bright / 明亮</option><option value="classic">Classic / 稳重</option></select></label>
+      <label>Count<br><select id="q-count"><option>6</option><option selected>10</option><option>16</option></select></label>
+      <div class="actions"><button class="button" id="q-gen" type="button">Generate</button><button class="button secondary" id="q-copy" type="button">Copy list</button></div>
+      <p id="q-status" class="muted"></p>
+      <pre id="q-out" aria-live="polite">Choose a style and click Generate.</pre>
+    </div>
+    <div class="notice">Before using a name, check pronunciation, characters, meaning, trademarks and whether it is already in use. This tool does not make those checks for you.</div>
+  </section>
+
+  <section>
+    <h2>How it works</h2>
+    <ul>
+      <li>Characters are grouped into broad styles; combinations are random on each click.</li>
+      <li>Nothing is sent to a server and no history is stored.</li>
+      <li>For formal or commercial naming, consult a qualified professional and do a trademark/business-registry search.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Related sites</h2>
+    <p class="muted">Two demos from the naming domain batch (external links).</p>
+    <ul>
+      <li><a href="https://www.quming1.xyz/" rel="noopener">www.quming1.xyz</a></li>
+      <li><a href="https://www.quming20.icu/" rel="noopener">www.quming20.icu</a></li>
+    </ul>
+    <p class="muted">If you publish naming content, use a clear title, a single canonical URL and a sitemap; see the <a href="google.html">Google checklist</a>.</p>
+  </section>
+</main>
+<footer class="site"><div class="wrap"><p><a href="toolbox.html">← Toolbox</a> · MIT licensed · <a href="https://github.com/piikee/googlebing">GitHub</a> · <a href="https://www.1hzzc.com/">1号蜘蛛池</a></p></div></footer>
+<script>
+(function () {
+  var $ = function (id) { return document.getElementById(id); };
+  var surnames = ['林','陈','周','许','沈','苏','顾','陆','江','叶','唐','程','宋','温','夏','乔','白','安','谢','秦','韩','方','邵','莫'];
+  var styles = {
+    neutral: ['安','宁','知','远','清','和','嘉','言','予','辰','书','然','景','行','思','齐','明','朗','一','川','可','心','文','予'],
+    soft: ['柔','音','晚','禾','沐','汐','念','初','栀','语','宁','清','如','意','舒','然','云','月','星','浅','夏','安','溪','禾'],
+    bright: ['晨','阳','明','灿','星','曜','朗','晴','熙','旭','晗','景','昭','熠','昕','昊','光','烨','暄','旭','昭','明','朗','辰'],
+    classic: ['文','远','修','德','承','泽','景','行','思','齐','安','和','清','正','明','诚','嘉','言','启','元','怀','瑾','瑜','衡']
+  };
+  var last = [];
+  function pick(arr) { return arr[Math.floor(Math.random() * arr.length)]; }
+  $('q-gen').addEventListener('click', function () {
+    var surname = $('q-surname').value.trim();
+    var pool = styles[$('q-style').value] || styles.neutral;
+    var count = parseInt($('q-count').value, 10) || 10;
+    var out = [];
+    var seen = {};
+    var guard = 0;
+    while (out.length < count && guard < count * 40) {
+      guard += 1;
+      var s = surname || pick(surnames);
+      var a = pick(pool), b = pick(pool);
+      if (a === b) continue;
+      var name = s + a + b;
+      if (seen[name]) continue;
+      seen[name] = true; out.push(name);
+    }
+    last = out;
+    $('q-out').textContent = out.join('\n');
+    $('q-status').textContent = 'Ideas only — check meaning, pronunciation and availability.';
+  });
+  $('q-copy').addEventListener('click', function () {
+    if (!last.length) { $('q-status').textContent = 'Generate a list first.'; return; }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(last.join('\n')).then(function () { $('q-status').textContent = 'Copied.'; }, function () { $('q-status').textContent = 'Copy failed; select the list manually.'; });
+    } else { $('q-status').textContent = 'Clipboard unavailable; select the list manually.'; }
+  });
+})();
+</script>
+</body>
+</html>

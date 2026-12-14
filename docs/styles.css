@@ -63,6 +63,19 @@ li { margin: 5px 0; }
 footer.site { border-top: 1px solid var(--line); margin-top: 34px; padding: 26px 0 40px; color: var(--muted); font-size: 13px; }
 footer.site a { color: var(--muted); }
 .grid-two { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 18px; }
+.tool { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 18px; margin: 14px 0 18px; }
+.tool label { display: block; margin: 10px 0; font-size: 14px; }
+.tool input[type="text"], .tool input[type="url"], .tool input[type="date"], .tool input[type="datetime-local"], .tool select, .tool textarea {
+  width: 100%; max-width: 560px; padding: 8px 10px; border: 1px solid #cfd6e1; border-radius: 7px; font: inherit; background: #fff; color: var(--text);
+}
+.tool textarea { resize: vertical; }
+.tool input[type="file"] { padding: 6px 0; }
+.tool .actions { margin-top: 14px; }
+.tool button { cursor: pointer; font: inherit; }
+.tool pre { margin-top: 12px; }
+.checklist label { display: flex; gap: 9px; align-items: flex-start; padding: 7px 0; border-bottom: 1px dashed var(--line); }
+.checklist label:last-child { border-bottom: 0; }
+.checklist input { margin-top: 4px; flex: 0 0 auto; }
 @media (max-width: 640px) {
   header.site .wrap { padding: 12px 0; }
   .hero { padding-top: 38px; }

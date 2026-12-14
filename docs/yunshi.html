@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Date and review scheduler — googlebing</title>
+  <meta name="description" content="A small date calculator for planning content launches, sitemap updates and indexing review follow-ups.">
+  <link rel="canonical" href="https://piikee.github.io/googlebing/yunshi.html">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="site"><div class="wrap">
+  <a class="brand" href="index.html">google<span>bing</span></a>
+  <nav class="main">
+    <a href="index.html">Home</a>
+    <a href="google.html">Google</a>
+    <a href="bing.html">Bing</a>
+    <a href="indexnow.html">IndexNow</a>
+    <a href="site-audit.html">Audit tool</a>
+    <a href="toolbox.html" aria-current="page">Toolbox</a>
+  </nav>
+</div></header>
+<main class="wrap">
+  <div class="hero">
+    <h1>Date and review scheduler</h1>
+    <p class="lead">Calculate days between dates, weekday, ISO week and day of year. Useful for scheduling a content launch, an IndexNow follow-up or a Search Console review.</p>
+  </div>
+
+  <section>
+    <h2>Calculate</h2>
+    <div class="tool">
+      <label>Target date<br><input id="y-date" type="date"></label>
+      <label>Compare with today?<br><select id="y-mode"><option value="today">Today</option><option value="custom">Another date</option></select></label>
+      <div id="y-custom-wrap" style="display:none"><label>Comparison date<br><input id="y-date2" type="date"></label></div>
+      <div class="actions"><button class="button" id="y-run" type="button">Calculate</button></div>
+      <p id="y-status" class="muted"></p>
+      <pre id="y-out" aria-live="polite">Pick a date and click Calculate.</pre>
+    </div>
+    <div class="notice">Dates are interpreted in your local browser timezone. This is a planning helper, not a calendar or legal-date calculation service.</div>
+  </section>
+
+  <section>
+    <h2>Suggested review rhythm</h2>
+    <table>
+      <thead><tr><th>Stage</th><th>What to check</th></tr></thead>
+      <tbody>
+        <tr><td>Publish day</td><td>URL returns 200, canonical is correct, sitemap updated, internal link added.</td></tr>
+        <tr><td>+2–3 days</td><td>See whether Bingbot/Googlebot fetched the URL; check Bing Webmaster / Search Console.</td></tr>
+        <tr><td>+7 days</td><td>Check indexed status and any crawl/indexing issue; don't obsess over daily fluctuations.</td></tr>
+        <tr><td>+14–30 days</td><td>Review query impressions, duplicate consolidation and content updates.</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section>
+    <h2>Related sites</h2>
+    <p class="muted">Two demos from the date/fortune-topic domain batch (external links).</p>
+    <ul>
+      <li><a href="https://www.yunshi1.xyz/" rel="noopener">www.yunshi1.xyz</a></li>
+      <li><a href="https://www.yunshi20.icu/" rel="noopener">www.yunshi20.icu</a></li>
+    </ul>
+    <p class="muted">For date-based pages, make the visible date match structured data and avoid claiming future events you cannot verify.</p>
+  </section>
+</main>
+<footer class="site"><div class="wrap"><p><a href="toolbox.html">← Toolbox</a> · MIT licensed · <a href="https://github.com/piikee/googlebing">GitHub</a> · <a href="https://www.1hzzc.com/">1号蜘蛛池</a></p></div></footer>
+<script>
+(function () {
+  var $ = function (id) { return document.getElementById(id); };
+  var mode = $('y-mode');
+  mode.addEventListener('change', function () { $('y-custom-wrap').style.display = mode.value === 'custom' ? 'block' : 'none'; });
+  function parse(v) { return v ? new Date(v + 'T00:00:00') : null; }
+  function isoWeek(d) {
+    var date = new Date(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()));
+    var day = date.getUTCDay() || 7;
+    date.setUTCDate(date.getUTCDate() + 4 - day);
+    var yearStart = new Date(Date.UTC(date.getUTCFullYear(), 0, 1));
+    return Math.ceil((((date - yearStart) / 86400000) + 1) / 7);
+  }
+  $('y-run').addEventListener('click', function () {
+    var a = parse($('y-date').value);
+    var b = mode.value === 'custom' ? parse($('y-date2').value) : parse(new Date().toISOString().slice(0, 10));
+    if (!a || !b) { $('y-status').textContent = 'Select valid dates first.'; return; }
+    var diff = Math.round((a - b) / 86400000);
+    var dayOfYear = Math.floor((a - new Date(a.getFullYear(), 0, 0)) / 86400000);
+    var out = ['Target: ' + a.toISOString().slice(0, 10), 'Comparison: ' + b.toISOString().slice(0, 10), 'Difference: ' + diff + ' days', 'Weekday: ' + a.toLocaleDateString('en-US', { weekday: 'long' }), 'ISO week: ' + a.getFullYear() + '-W' + String(isoWeek(a)).padStart(2, '0'), 'Day of year: ' + dayOfYear];
+    $('y-out').textContent = out.join('\n');
+    $('y-status').textContent = 'Calculated locally.';
+  });
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SHA-256 file verifier — googlebing</title>
+  <meta name="description" content="Hash a downloaded file locally in your browser with SHA-256 and compare it with a published checksum.">
+  <link rel="canonical" href="https://piikee.github.io/googlebing/download.html">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="site"><div class="wrap">
+  <a class="brand" href="index.html">google<span>bing</span></a>
+  <nav class="main">
+    <a href="index.html">Home</a>
+    <a href="google.html">Google</a>
+    <a href="bing.html">Bing</a>
+    <a href="indexnow.html">IndexNow</a>
+    <a href="site-audit.html">Audit tool</a>
+    <a href="toolbox.html" aria-current="page">Toolbox</a>
+  </nav>
+</div></header>
+<main class="wrap">
+  <div class="hero">
+    <h1>SHA-256 file verifier</h1>
+    <p class="lead">Before running a downloaded file, hash it locally and compare it with the checksum published by the vendor. Files stay in the browser; nothing is uploaded.</p>
+  </div>
+
+  <section>
+    <h2>Verify a file</h2>
+    <div class="tool">
+      <label>Choose file<br><input id="d-file" type="file"></label>
+      <label>Expected SHA-256 <span class="muted">(optional)</span><br><input id="d-expected" type="text" placeholder="64 hex characters"></label>
+      <div class="actions"><button class="button" id="d-run" type="button">Calculate SHA-256</button></div>
+      <p id="d-status" class="muted"></p>
+      <pre id="d-out" aria-live="polite">No file selected.</pre>
+    </div>
+    <div class="notice warn">A matching hash only proves the file matches the checksum you supplied. Ensure the checksum came from the official vendor or a trusted release note, over HTTPS.</div>
+  </section>
+
+  <section>
+    <h2>Download safety checklist</h2>
+    <ol>
+      <li>Use the vendor's official website or verified release page; avoid mirror ads and “download managers”.</li>
+      <li>Prefer HTTPS and check the certificate.</li>
+      <li>Compare SHA-256 or a GPG signature with an official source.</li>
+      <li>Scan the file before running it; use a sandbox for unknown binaries.</li>
+      <li>Do not disable Windows Defender/SmartScreen just to run a download.</li>
+    </ol>
+  </section>
+
+  <section>
+    <h2>Related sites</h2>
+    <p class="muted">Two demos from the download-topic domain batch (external links).</p>
+    <ul>
+      <li><a href="https://www.download01.xyz/" rel="noopener">www.download01.xyz</a></li>
+      <li><a href="https://www.download20.icu/" rel="noopener">www.download20.icu</a></li>
+    </ul>
+    <p class="muted">A download page should show the version, release date, official source and checksum; see the <a href="bing.html">Bing checklist</a> for indexing basics.</p>
+  </section>
+</main>
+<footer class="site"><div class="wrap"><p><a href="toolbox.html">← Toolbox</a> · MIT licensed · <a href="https://github.com/piikee/googlebing">GitHub</a> · <a href="https://www.1hzzc.com/">1号蜘蛛池</a></p></div></footer>
+<script>
+(function () {
+  var $ = function (id) { return document.getElementById(id); };
+  function hex(buf) { return Array.prototype.map.call(new Uint8Array(buf), function (b) { return b.toString(16).padStart(2, '0'); }).join(''); }
+  $('d-run').addEventListener('click', function () {
+    var file = $('d-file').files[0];
+    if (!file) { $('d-status').textContent = 'Choose a file first.'; return; }
+    if (!window.crypto || !window.crypto.subtle) { $('d-status').textContent = 'Web Crypto is unavailable. Use a local sha256sum command instead.'; return; }
+    $('d-status').textContent = 'Hashing locally...';
+    $('d-file').disabled = true;
+    file.arrayBuffer().then(function (buf) { return crypto.subtle.digest('SHA-256', buf); }).then(function (digest) {
+      var actual = hex(digest);
+      var expected = $('d-expected').value.trim().toLowerCase().replace(/\s+/g, '');
+      var lines = ['File: ' + file.name, 'Size: ' + file.size + ' bytes', 'SHA-256: ' + actual];
+      if (expected) lines.push(expected === actual ? 'Result: MATCH' : 'Result: MISMATCH');
+      $('d-out').textContent = lines.join('\n');
+      $('d-status').textContent = expected ? (expected === actual ? 'Matches expected hash.' : 'Does not match expected hash.') : 'Calculated. Compare with the official checksum.';
+    }).catch(function (e) {
+      $('d-status').textContent = 'Hash failed: ' + e.message;
+    }).finally(function () { $('d-file').disabled = false; });
+  });
+})();
+</script>
+</body>
+</html>

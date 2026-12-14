@@ -1,4 +1,4 @@
-﻿# googlebing
+# googlebing
 
 **Google/Bing indexing diagnostics and IndexNow helper** — a small, dependency-free Python toolkit for checking whether a site is actually discoverable before you submit it.
 
@@ -85,6 +85,18 @@ python scripts/gbindex.py indexnow --host HOST [--key KEY]
   --url URL
   --dry-run
 ```
+
+## Browser toolbox
+
+Five small client-side tools are published under `docs/`:
+
+- [VideoObject JSON-LD generator](docs/yinghua.html) — build Schema.org video metadata
+- [Chinese name inspiration tool](docs/quming.html) — brainstorm names; inspiration only
+- [Date and review scheduler](docs/yunshi.html) — plan launches and index-review follow-ups
+- [SHA-256 file verifier](docs/download.html) — hash a local file and compare a checksum
+- [Software selection checklist](docs/softhub.html) — score a software candidate
+
+Each toolbox page has at most two related site links in a transparent “Related sites” section, plus the project footer. The project intentionally does not publish bulk outbound link lists.
 
 ## Documentation site
 

@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Software selection checklist — googlebing</title>
+  <meta name="description" content="A practical software selection checklist covering license, security, maintenance, documentation, data ownership and exit strategy.">
+  <link rel="canonical" href="https://piikee.github.io/googlebing/softhub.html">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="site"><div class="wrap">
+  <a class="brand" href="index.html">google<span>bing</span></a>
+  <nav class="main">
+    <a href="index.html">Home</a>
+    <a href="google.html">Google</a>
+    <a href="bing.html">Bing</a>
+    <a href="indexnow.html">IndexNow</a>
+    <a href="site-audit.html">Audit tool</a>
+    <a href="toolbox.html" aria-current="page">Toolbox</a>
+  </nav>
+</div></header>
+<main class="wrap">
+  <div class="hero">
+    <h1>Software selection checklist</h1>
+    <p class="lead">A lightweight decision aid for choosing software or an open-source tool. Tick what you have verified, not what the landing page claims.</p>
+  </div>
+
+  <section>
+    <h2>Score a candidate</h2>
+    <div class="tool">
+      <div class="checklist">
+        <label><input type="checkbox" class="sw"> The license is clear and compatible with my use.</label>
+        <label><input type="checkbox" class="sw"> I can point to a security policy, advisory feed or recent security updates.</label>
+        <label><input type="checkbox" class="sw"> Releases are maintained; I checked the last commit/release date.</label>
+        <label><input type="checkbox" class="sw"> Documentation covers install, upgrade and rollback.</label>
+        <label><input type="checkbox" class="sw"> I know where data is stored and how to export it.</label>
+        <label><input type="checkbox" class="sw"> I have a way to verify downloaded binaries/packages.</label>
+        <label><input type="checkbox" class="sw"> The project has a credible issue tracker and maintainer response history.</label>
+        <label><input type="checkbox" class="sw"> I tested a small pilot before rolling it out broadly.</label>
+      </div>
+      <div class="actions"><button class="button" id="s-run" type="button">Show result</button></div>
+      <p id="s-status" class="muted">0 of 8 verified.</p>
+      <pre id="s-out" aria-live="polite">Tick the items you have actually verified.</pre>
+    </div>
+  </section>
+
+  <section>
+    <h2>How to read the score</h2>
+    <ul>
+      <li><strong>7–8:</strong> Ready for a controlled pilot; still verify backups and rollback.</li>
+      <li><strong>4–6:</strong> Promising, but document the missing items and assign owners.</li>
+      <li><strong>0–3:</strong> Do not deploy to production yet; gather evidence first.</li>
+    </ul>
+    <div class="notice">This checklist is not a security audit or legal advice. High-risk software deserves a dedicated threat model and review.</div>
+  </section>
+
+  <section>
+    <h2>Related sites</h2>
+    <p class="muted">Two demos from the software-tool domain batch (external links).</p>
+    <ul>
+      <li><a href="https://www.softhub01.xyz/" rel="noopener">www.softhub01.xyz</a></li>
+      <li><a href="https://www.softhub20.icu/" rel="noopener">www.softhub20.icu</a></li>
+    </ul>
+    <p class="muted">For a software directory page, add unique summaries, version/date fields and canonical URLs; use the <a href="site-audit.html">audit tool</a> to catch broken basics.</p>
+  </section>
+</main>
+<footer class="site"><div class="wrap"><p><a href="toolbox.html">← Toolbox</a> · MIT licensed · <a href="https://github.com/piikee/googlebing">GitHub</a> · <a href="https://www.1hzzc.com/">1号蜘蛛池</a></p></div></footer>
+<script>
+(function () {
+  var $ = function (id) { return document.getElementById(id); };
+  var boxes = Array.prototype.slice.call(document.querySelectorAll('.sw'));
+  function count() { return boxes.filter(function (b) { return b.checked; }).length; }
+  boxes.forEach(function (b) { b.addEventListener('change', function () { $('s-status').textContent = count() + ' of 8 verified.'; }); });
+  $('s-run').addEventListener('click', function () {
+    var n = count();
+    var label = n >= 7 ? 'Ready for a controlled pilot (7-8)' : (n >= 4 ? 'Promising; close the gaps (4-6)' : 'Insufficient evidence; do not deploy yet (0-3)');
+    $('s-status').textContent = n + ' of 8 verified.';
+    $('s-out').textContent = 'Score: ' + n + '/8\n' + label + '\n\nReminder: verify backups, rollback and ownership before production.';
+  });
+})();
+</script>
+</body>
+</html>
