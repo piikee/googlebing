@@ -50,7 +50,7 @@ Never commit or publish:
 - screenshots or logs containing credentials or personal information;
 - real `.env` files, credential stores or database dumps.
 
-Use environment variables or placeholder values (for example `INDEXNOW_KEY` in the shell) instead of hard-coding secrets. Examples must use obvious placeholders such as `your-public-indexnow-key` or `example.com`.
+Use environment variables or placeholder values (for example `INDEXNOW_KEY` in the shell) instead of hard-coding secrets. Examples must use obvious placeholders such as `your-public-indexnow-key` or `yinghua1.xyz`.
 
 Before every commit:
 

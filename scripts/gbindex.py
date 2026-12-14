@@ -448,7 +448,7 @@ def build_parser() -> argparse.ArgumentParser:
     audit.set_defaults(func=cmd_audit)
 
     indexnow = sub.add_parser("indexnow", help="submit URLs with IndexNow (dry-run by default is recommended first)")
-    indexnow.add_argument("--host", required=True, help="host that owns the URLs, e.g. example.com")
+    indexnow.add_argument("--host", required=True, help="host that owns the URLs, e.g. yinghua1.xyz")
     indexnow.add_argument("--key", help="IndexNow key; prefer INDEXNOW_KEY env var")
     indexnow.add_argument("--key-location", help="public URL of the key file")
     indexnow.add_argument("--endpoint", default="https://api.indexnow.org/indexnow")

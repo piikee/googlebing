@@ -42,17 +42,17 @@ Preview an IndexNow request without sending anything:
 ```bash
 export INDEXNOW_KEY="your-public-indexnow-key"
 python scripts/gbindex.py indexnow \
-  --host example.com \
+  --host yinghua1.xyz \
   --dry-run \
-  --url https://example.com/new-page
+  --url https://yinghua1.xyz/new-page
 ```
 
-Submit only after the key file is published at `https://example.com/<key>.txt`:
+Submit only after the key file is published at `https://yinghua1.xyz/<key>.txt`:
 
 ```bash
 python scripts/gbindex.py indexnow \
-  --host example.com \
-  --url https://example.com/new-page
+  --host yinghua1.xyz \
+  --url https://yinghua1.xyz/new-page
 ```
 
 ## Example audit output
@@ -61,8 +61,8 @@ The Markdown report includes a summary table and issue counts:
 
 | Domain | HTTPS | HTTP | TLS days | Title | robots | sitemap | canonical | Issues |
 |---|---:|---:|---:|---|---|---|---|---|
-| example.com | 200 | 301 | 60 | Example | 200 | 200 | 是 | 无 |
-| shop.example.net | 200 | 200 | 5 | Shop | 200 | 404 | 否 | TLS 证书剩余 5 天；sitemap 不存在；页面缺少 canonical |
+| yinghua1.xyz | 200 | 301 | 60 | Example | 200 | 200 | 是 | 无 |
+| www.yunshi1.xyz | 200 | 200 | 5 | Shop | 200 | 404 | 否 | TLS 证书剩余 5 天；sitemap 不存在；页面缺少 canonical |
 
 ## Commands
 
