@@ -5,3 +5,19 @@ __pycache__/
 .domains.txt
 report.md
 report.json
+
+# Never commit local secrets or credentials.
+.env
+.env.*
+*.pem
+*.key
+*.p12
+*.pfx
+*.crt
+secrets*
+credentials*
+*.sqlite
+*.db
+.venv/
+.DS_Store
+Thumbs.db
