@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>googlebing — Google/Bing indexing diagnostics</title>
+  <meta name="description" content="A dependency-free toolkit and field guide for Google and Bing indexing diagnostics: DNS, HTTPS, robots, sitemaps, canonical, IndexNow.">
+  <link rel="canonical" href="https://piikee.github.io/googlebing/">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="site"><div class="wrap">
+  <a class="brand" href="index.html">google<span>bing</span></a>
+  <nav class="main">
+    <a href="index.html" aria-current="page">Home</a>
+    <a href="google.html">Google</a>
+    <a href="bing.html">Bing</a>
+    <a href="indexnow.html">IndexNow</a>
+    <a href="site-audit.html">Audit tool</a>
+  </nav>
+</div></header>
+<main class="wrap">
+  <div class="hero">
+    <h1>Is your site actually discoverable?</h1>
+    <p class="lead">Check the basics Google and Bing need before you spend time submitting URLs: DNS, HTTPS, TLS, robots.txt, sitemap.xml, canonical and meta robots. Then use IndexNow for fast Bing discovery.</p>
+    <div class="actions">
+      <a class="button" href="site-audit.html">Run the audit tool</a>
+      <a class="button secondary" href="https://github.com/piikee/googlebing">View on GitHub</a>
+    </div>
+  </div>
+
+  <section>
+    <h2>What this project is</h2>
+    <p><code>googlebing</code> is a small, dependency-free Python toolkit plus a short field guide. It focuses on the checks a site owner can actually perform without access to search-engine internals.</p>
+    <div class="cards">
+      <div class="card">
+        <h3>Discoverability audit</h3>
+        <p>Concurrent checks for DNS, HTTPS/HTTP, TLS days left, robots.txt, sitemap.xml, title, meta robots and canonical.</p>
+      </div>
+      <div class="card">
+        <h3>IndexNow helper</h3>
+        <p>Validates host ownership, builds the payload and supports dry-run before submitting up to 10,000 URLs.</p>
+      </div>
+      <div class="card">
+        <h3>Actionable checklists</h3>
+        <p>Separate Google and Bing checklists, common false assumptions, and what each search engine's tooling really tells you.</p>
+      </div>
+    </div>
+    <div class="notice warn"><strong>No shortcuts.</strong> This project does not guarantee indexing, spoof crawler user agents, scrape search results, or mass-publish thin pages. Those tactics create risk for a domain and rarely produce durable results.</div>
+  </section>
+
+  <section>
+    <h2>Three-minute start</h2>
+    <pre><code>git clone https://github.com/piikee/googlebing.git
+cd googlebing
+
+cp examples/domains.example.txt domains.txt
+# edit domains.txt
+
+python scripts/gbindex.py audit domains.txt --output report.md --json report.json</code></pre>
+    <p>The report lists one row per domain and an issue summary. A <code>robots.txt</code> 404 is common and usually harmless; a missing sitemap or a <code>noindex</code> tag is usually more important to fix.</p>
+  </section>
+
+  <section>
+    <h2>Start with the right checklist</h2>
+    <div class="cards">
+      <div class="card">
+        <h3><a href="google.html">Google indexing checklist</a></h3>
+        <p>Search Console, sitemap, URL Inspection, rendering, canonical and the limits of the Indexing API.</p>
+      </div>
+      <div class="card">
+        <h3><a href="bing.html">Bing indexing checklist</a></h3>
+        <p>Bing Webmaster Tools, sitemaps, crawl control, IndexNow and common discovery gaps.</p>
+      </div>
+      <div class="card">
+        <h3><a href="indexnow.html">IndexNow guide</a></h3>
+        <p>Key file, payload, host validation, status codes, and a safe dry-run workflow.</p>
+      </div>
+      <div class="card">
+        <h3><a href="site-audit.html">Audit tool reference</a></h3>
+        <p>How to read the report and which issue checks are hard errors versus warnings.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Official tools</h2>
+    <ul>
+      <li><a href="https://search.google.com/search-console">Google Search Console</a> — verify ownership, submit sitemaps, inspect URLs and review Page indexing reports.</li>
+      <li><a href="https://developers.google.com/search/docs">Google Search Central</a> — official crawling, indexing and ranking documentation.</li>
+      <li><a href="https://www.bing.com/webmasters">Bing Webmaster Tools</a> — verification, sitemaps, URL inspection, IndexNow and crawl controls.</li>
+      <li><a href="https://www.bing.com/webmasters/help/webmasters-guidelines-30fba23a">Bing Webmaster Guidelines</a> — what Bing considers useful, crawlable content.</li>
+      <li><a href="https://www.indexnow.org/">IndexNow</a> — the open URL submission protocol supported by Bing and other engines.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Limits</h2>
+    <ul>
+      <li>These checks validate discoverability basics; they do not measure ranking or guarantee indexed status.</li>
+      <li>Googlebot and Bingbot can execute JavaScript; an HTML-only audit does not reproduce full rendering.</li>
+      <li>Search Console and Bing Webmaster Tools are the authoritative source for indexed URLs and crawl errors.</li>
+      <li>Always confirm that you own the domains before running audits or submitting URLs.</li>
+    </ul>
+  </section>
+</main>
+<footer class="site"><div class="wrap">
+  <p>MIT licensed. Built from operational indexing workflows at <a href="https://www.1hzzc.com/">1号蜘蛛池</a>. Source: <a href="https://github.com/piikee/googlebing">github.com/piikee/googlebing</a>.</p>
+</div></footer>
+</body>
+</html>

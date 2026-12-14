@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bing indexing checklist — googlebing</title>
+  <meta name="description" content="A practical Bing indexing checklist: Webmaster Tools, sitemaps, crawl control, IndexNow and common discovery issues.">
+  <link rel="canonical" href="https://piikee.github.io/googlebing/bing.html">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="site"><div class="wrap">
+  <a class="brand" href="index.html">google<span>bing</span></a>
+  <nav class="main">
+    <a href="index.html">Home</a>
+    <a href="google.html">Google</a>
+    <a href="bing.html" aria-current="page">Bing</a>
+    <a href="indexnow.html">IndexNow</a>
+    <a href="site-audit.html">Audit tool</a>
+  </nav>
+</div></header>
+<main class="wrap">
+  <div class="hero">
+    <h1>Bing indexing checklist</h1>
+    <p class="lead">Bing uses its own crawler and index. Treat Bing Webmaster Tools as a separate integration: verify the site, submit sitemaps, check crawl errors and use IndexNow for timely discovery.</p>
+  </div>
+
+  <section>
+    <h2>1. Verify the site in Bing Webmaster Tools</h2>
+    <ol>
+      <li>Open <a href="https://www.bing.com/webmasters">Bing Webmaster Tools</a>.</li>
+      <li>Add the domain and verify it via DNS, XML file or meta tag.</li>
+      <li>Check the site's crawl and index reports before submitting new content.</li>
+      <li>If you also run Google Search Console, Bing can import verified sites, but keep separate review of Bing status.</li>
+    </ol>
+  </section>
+
+  <section>
+    <h2>2. Crawlability basics</h2>
+    <table>
+      <thead><tr><th>Check</th><th>Why it matters</th></tr></thead>
+      <tbody>
+        <tr><td>robots.txt allows Bingbot</td><td>A blocked path cannot be crawled even if it is in the sitemap.</td></tr>
+        <tr><td>HTTPS certificate valid</td><td>TLS failures block crawling and reduce trust.</td></tr>
+        <tr><td>Sitemap returns 200 and valid XML</td><td>Bing can discover new URLs from sitemaps and IndexNow.</td></tr>
+        <tr><td>Canonical points to the preferred URL</td><td>Reduces duplicate consolidation surprises.</td></tr>
+        <tr><td>No accidental <code>noindex</code></td><td>Bing will drop or avoid the page.</td></tr>
+      </tbody>
+    </table>
+    <p>Run <code>python scripts/gbindex.py audit domains.txt</code> to catch these before submitting a batch.</p>
+  </section>
+
+  <section>
+    <h2>3. Sitemaps and IndexNow</h2>
+    <ul>
+      <li>Submit the main sitemap in Bing Webmaster Tools and keep it updated.</li>
+      <li>Use <a href="indexnow.html">IndexNow</a> for fresh URLs; Bing supports the protocol directly.</li>
+      <li>Publish the IndexNow key file at the declared URL and keep it stable.</li>
+      <li>Prefer a dry-run before bulk submission; fix host mismatches and invalid URLs first.</li>
+      <li>Do not submit the same URL thousands of times; submit when content meaningfully changes.</li>
+    </ul>
+    <div class="notice ok">IndexNow is a discovery signal, not a ranking guarantee. Bing still evaluates content quality, duplication and crawl policy.</div>
+  </section>
+
+  <section>
+    <h2>4. Bing vs Google: what to watch separately</h2>
+    <ul>
+      <li>Verification and reporting are separate; success in Search Console does not automatically mean Bing has crawled the URL.</li>
+      <li>Bingbot behavior can differ from Googlebot; check Bing Webmaster Tools crawl errors and block reports independently.</li>
+      <li>Bing may use different canonicalization and duplicate handling; confirm the canonical URL is the one you want indexed.</li>
+      <li>Keep both sitemaps and both verification methods current when adding domains.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>5. Troubleshooting</h2>
+    <ol>
+      <li><strong>URL not discovered:</strong> confirm sitemap, internal links and Bingbot access.</li>
+      <li><strong>URL discovered but not indexed:</strong> review content quality, duplication and whether the page adds a distinct answer.</li>
+      <li><strong>No recent crawl:</strong> check server logs for Bingbot and firewall/CDN rules that may block it.</li>
+      <li><strong>Index dropped after change:</strong> look for accidental <code>noindex</code>, redirects, canonical changes or robots blocks.</li>
+    </ol>
+  </section>
+
+  <section>
+    <h2>Official links</h2>
+    <ul>
+      <li><a href="https://www.bing.com/webmasters">Bing Webmaster Tools</a></li>
+      <li><a href="https://www.bing.com/webmasters/help/webmasters-guidelines-30fba23a">Bing Webmaster Guidelines</a></li>
+      <li><a href="https://www.bing.com/webmasters/help/add-and-verify-site-12184f8b">Add and verify a site</a></li>
+      <li><a href="https://www.indexnow.org/">IndexNow</a></li>
+    </ul>
+  </section>
+</main>
+<footer class="site"><div class="wrap"><p><a href="index.html">← Back to home</a> · MIT licensed · <a href="https://www.1hzzc.com/">1号蜘蛛池</a></p></div></footer>
+</body>
+</html>

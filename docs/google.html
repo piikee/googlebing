@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Google indexing checklist — googlebing</title>
+  <meta name="description" content="A practical Google indexing checklist: Search Console, sitemaps, URL Inspection, canonical, robots and rendering.">
+  <link rel="canonical" href="https://piikee.github.io/googlebing/google.html">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="site"><div class="wrap">
+  <a class="brand" href="index.html">google<span>bing</span></a>
+  <nav class="main">
+    <a href="index.html">Home</a>
+    <a href="google.html" aria-current="page">Google</a>
+    <a href="bing.html">Bing</a>
+    <a href="indexnow.html">IndexNow</a>
+    <a href="site-audit.html">Audit tool</a>
+  </nav>
+</div></header>
+<main class="wrap">
+  <div class="hero">
+    <h1>Google indexing checklist</h1>
+    <p class="lead">Google does not index every URL it discovers. Work through discovery, crawlability, rendering and canonicalization in that order instead of only resubmitting pages.</p>
+  </div>
+
+  <section>
+    <h2>1. Verify ownership and check the real status</h2>
+    <ol>
+      <li>Add the domain to <a href="https://search.google.com/search-console">Google Search Console</a> (Domain property if possible).</li>
+      <li>Use <a href="https://support.google.com/webmasters/answer/9012289">URL Inspection</a> for a specific URL.</li>
+      <li>Read <em>Page indexing</em> to separate “Discovered — currently not indexed”, “Crawled — currently not indexed”, “Blocked by robots.txt” and “Excluded by noindex”.</li>
+      <li>Confirm the sitemap is fetched successfully and lists canonical, indexable URLs.</li>
+    </ol>
+    <div class="notice">“Submitted and indexed” in URL Inspection is the result of an explicit test. It does not mean the normal crawl pipeline will index the URL immediately or in every case.</div>
+  </section>
+
+  <section>
+    <h2>2. Discovery and crawlability</h2>
+    <table>
+      <thead><tr><th>Check</th><th>Expected outcome</th><th>Tool</th></tr></thead>
+      <tbody>
+        <tr><td>DNS resolves</td><td>A/AAAA records exist and answer from multiple resolvers</td><td><code>gbindex audit</code></td></tr>
+        <tr><td>HTTPS works</td><td>Valid certificate, no redirect loop, 2xx or intentional 3xx</td><td><code>gbindex audit</code></td></tr>
+        <tr><td>robots.txt</td><td>Does not block the target paths; sitemap URL is declared</td><td><code>gbindex audit</code></td></tr>
+        <tr><td>Sitemap</td><td>Valid XML, 200 response, canonical URLs only</td><td><code>gbindex audit</code></td></tr>
+        <tr><td>Internal links</td><td>Important URLs reachable within a few clicks</td><td>Search Console / manual crawl</td></tr>
+      </tbody>
+    </table>
+    <p>If Google cannot fetch a page because of DNS, TLS, firewalls or a <code>robots.txt</code> block, the content itself cannot help. Fix access before changing copy or resubmitting.</p>
+  </section>
+
+  <section>
+    <h2>3. Rendering and content</h2>
+    <ul>
+      <li>Googlebot can render JavaScript, but rendering is queued and can lag. Important titles, main copy and links should exist in the initial HTML when possible.</li>
+      <li>Do not gate the main content behind an interaction, login or a consent wall that Googlebot cannot complete.</li>
+      <li>Make each URL answer a distinct search need; near-duplicate pages may be crawled but consolidated or skipped.</li>
+      <li>Use one canonical URL per piece of content. Avoid canonical loops, contradictory canonicals and <code>noindex</code> plus canonical conflicts.</li>
+      <li>Fix soft 404s and incorrect 404/410 handling; returning 200 for missing content is a common indexing problem.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>4. Canonical, robots and indexability</h2>
+    <pre><code>&lt;meta name="robots" content="index,follow"&gt;
+&lt;link rel="canonical" href="https://example.com/page"&gt;</code></pre>
+    <ul>
+      <li><code>noindex</code> removes a URL from Google index results; <code>robots.txt</code> blocks crawling and may prevent Google from seeing the <code>noindex</code> directive.</li>
+      <li>Prefer 301 for permanent redirects; avoid chains and redirect loops.</li>
+      <li>Use <code>robots.txt</code> only for crawl control, not as a way to hide content from search results.</li>
+      <li>Ensure the sitemap contains only https, canonical, indexable URLs.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>5. What the Indexing API is not</h2>
+    <div class="notice warn">Google's Indexing API is intended for <strong>JobPosting</strong> and <strong>BroadcastEvent</strong> content. It is not a general-purpose “index any page now” button. For normal pages, use sitemaps, internal links and Search Console URL Inspection.</div>
+    <p>Do not build a workflow that depends on Indexing API for ordinary articles or pages; use the official documentation and supported content types.</p>
+  </section>
+
+  <section>
+    <h2>6. When a page is still not indexed</h2>
+    <ol>
+      <li>Check the exact URL Inspection status and the last crawl time.</li>
+      <li>Test the live URL and check the rendered HTML, not only the source.</li>
+      <li>Confirm the page is not <code>noindex</code>, behind a redirect, or canonicalized elsewhere.</li>
+      <li>Compare with a page that is indexed: internal links, unique content, depth and site quality.</li>
+      <li>Give Google time. Indexing is not instant; repeated resubmission does not force a crawl.</li>
+    </ol>
+  </section>
+
+  <section>
+    <h2>Official links</h2>
+    <ul>
+      <li><a href="https://search.google.com/search-console">Google Search Console</a></li>
+      <li><a href="https://developers.google.com/search/docs">Google Search Central</a></li>
+      <li><a href="https://support.google.com/webmasters/answer/9012289">URL Inspection tool</a></li>
+      <li><a href="https://developers.google.com/search/docs/crawling-indexing/sitemaps/overview">Sitemap overview</a></li>
+      <li><a href="https://developers.google.com/search/docs/crawling-indexing/robots/intro">robots.txt introduction</a></li>
+    </ul>
+  </section>
+</main>
+<footer class="site"><div class="wrap"><p><a href="index.html">← Back to home</a> · MIT licensed · <a href="https://www.1hzzc.com/">1号蜘蛛池</a></p></div></footer>
+</body>
+</html>

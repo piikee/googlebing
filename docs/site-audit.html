@@ -1,0 +1,98 @@
+﻿<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Site audit tool reference — googlebing</title>
+  <meta name="description" content="How to run gbindex audit and interpret DNS, HTTPS, TLS, robots, sitemap, canonical and issue results.">
+  <link rel="canonical" href="https://piikee.github.io/googlebing/site-audit.html">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="site"><div class="wrap">
+  <a class="brand" href="index.html">google<span>bing</span></a>
+  <nav class="main">
+    <a href="index.html">Home</a>
+    <a href="google.html">Google</a>
+    <a href="bing.html">Bing</a>
+    <a href="indexnow.html">IndexNow</a>
+    <a href="site-audit.html" aria-current="page">Audit tool</a>
+  </nav>
+</div></header>
+<main class="wrap">
+  <div class="hero">
+    <h1>Run a site discoverability audit</h1>
+    <p class="lead">Catch the access and metadata problems that make indexing discussions pointless: DNS, TLS, robots, sitemap, canonical and meta robots.</p>
+  </div>
+
+  <section>
+    <h2>Requirements</h2>
+    <ul>
+      <li>Python 3.9 or newer.</li>
+      <li>No third-party packages; standard library only.</li>
+      <li>Outbound HTTPS access from the machine running the audit.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Run</h2>
+    <pre><code>git clone https://github.com/piikee/googlebing.git
+cd googlebing
+
+cp examples/domains.example.txt domains.txt
+# put only domains you own in domains.txt
+
+python scripts/gbindex.py audit domains.txt \
+  --workers 4 \
+  --timeout 12 \
+  --output report.md \
+  --json report.json</code></pre>
+    <p>The domain file accepts a bare host, a URL, or a host with a path. Blank lines and lines beginning with <code>#</code> are ignored; duplicates are removed.</p>
+  </section>
+
+  <section>
+    <h2>What is checked</h2>
+    <table>
+      <thead><tr><th>Area</th><th>Check</th><th>Typical issue</th></tr></thead>
+      <tbody>
+        <tr><td>DNS</td><td>IPv4/IPv6 resolution</td><td>DNS 未解析</td></tr>
+        <tr><td>HTTPS</td><td>Status, final URL, server</td><td>HTTPS 访问失败 / HTTPS 返回 5xx</td></tr>
+        <tr><td>HTTP</td><td>Status / redirect</td><td>HTTP 访问失败</td></tr>
+        <tr><td>TLS</td><td>Certificate validity and days left</td><td>TLS 证书检查失败 / 证书即将过期</td></tr>
+        <tr><td>robots.txt</td><td>Status, sitemap declarations, allow/disallow counts</td><td>robots.txt 不存在</td></tr>
+        <tr><td>Sitemap</td><td>Status, URL/sitemap entry count, XML validity</td><td>sitemap 不存在 / sitemap XML 无效</td></tr>
+        <tr><td>HTML</td><td>Title, meta robots, canonical</td><td>缺少 title / noindex / 缺少 canonical</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section>
+    <h2>Severity guide</h2>
+    <ul>
+      <li><strong>Hard blockers:</strong> DNS failure, HTTPS failure, TLS failure, <code>noindex</code> on a page you want indexed.</li>
+      <li><strong>Important:</strong> missing sitemap, invalid sitemap XML, canonical missing on key pages, repeated 5xx errors.</li>
+      <li><strong>Context-dependent:</strong> <code>robots.txt</code> 404, HTTP redirects, missing title on utility pages, deliberate canonicalization.</li>
+    </ul>
+    <div class="notice warn">A passing audit is necessary but not sufficient for indexing. Google and Bing can still choose not to index a page for quality, duplication, freshness or crawl-budget reasons.</div>
+  </section>
+
+  <section>
+    <h2>Limits</h2>
+    <ul>
+      <li>Does not execute JavaScript; use URL Inspection / Bing URL Inspection for rendered output.</li>
+      <li>Does not report indexed-URL counts; use Search Console and Bing Webmaster Tools.</li>
+      <li>Does not spoof Googlebot/Bingbot and does not bypass firewalls or access controls.</li>
+      <li>Uses public endpoints only; always ensure you have permission to audit a domain.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Tests</h2>
+    <pre><code>python -m unittest discover -s tests -v</code></pre>
+    <p>Tests cover domain normalization, robots parsing, HTML metadata parsing, sitemap parsing, IndexNow payload validation and Markdown report rendering.</p>
+  </section>
+</main>
+<footer class="site"><div class="wrap"><p><a href="index.html">← Back to home</a> · MIT licensed · <a href="https://www.1hzzc.com/">1号蜘蛛池</a></p></div></footer>
+</body>
+</html>
+

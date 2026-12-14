@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>IndexNow guide — googlebing</title>
+  <meta name="description" content="How IndexNow works: key file, payload, host validation, status codes and a safe dry-run workflow.">
+  <link rel="canonical" href="https://piikee.github.io/googlebing/indexnow.html">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="site"><div class="wrap">
+  <a class="brand" href="index.html">google<span>bing</span></a>
+  <nav class="main">
+    <a href="index.html">Home</a>
+    <a href="google.html">Google</a>
+    <a href="bing.html">Bing</a>
+    <a href="indexnow.html" aria-current="page">IndexNow</a>
+    <a href="site-audit.html">Audit tool</a>
+  </nav>
+</div></header>
+<main class="wrap">
+  <div class="hero">
+    <h1>IndexNow, without the guesswork</h1>
+    <p class="lead">IndexNow lets you notify participating search engines when a URL changes. It is a discovery signal — not an indexing or ranking guarantee.</p>
+  </div>
+
+  <section>
+    <h2>1. Create and publish a key</h2>
+    <ol>
+      <li>Generate a random key (for example 32+ random characters).</li>
+      <li>Publish it at <code>https://your-host/&lt;key&gt;.txt</code>; the file should contain the key.</li>
+      <li>Keep it at the same location; do not rotate it during an active submission run.</li>
+      <li>Set it locally as an environment variable rather than committing it:</li>
+    </ol>
+    <pre><code>export INDEXNOW_KEY="your-public-indexnow-key"</code></pre>
+    <div class="notice">The key is public by design because it is hosted on your site. Still avoid putting it in screenshots, tickets or logs; the environment variable keeps it out of shell history.</div>
+  </section>
+
+  <section>
+    <h2>2. Payload</h2>
+    <pre><code>{
+  "host": "example.com",
+  "key": "your-public-indexnow-key",
+  "keyLocation": "https://example.com/your-public-indexnow-key.txt",
+  "urlList": [
+    "https://example.com/new-page",
+    "https://www.example.com/updated-page"
+  ]
+}</code></pre>
+    <ul>
+      <li>All URLs must belong to the declared host (subdomains of that host are accepted by this helper).</li>
+      <li>URL lists are capped at 10,000 per request by the protocol.</li>
+      <li>Use <code>https://</code> URLs where available.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>3. Dry-run with the helper</h2>
+    <pre><code>python scripts/gbindex.py indexnow \
+  --host example.com \
+  --dry-run \
+  --url https://example.com/new-page</code></pre>
+    <p>Dry-run prints a masked preview and makes no network request. When ready:</p>
+    <pre><code>python scripts/gbindex.py indexnow \
+  --host example.com \
+  --url https://example.com/new-page</code></pre>
+  </section>
+
+  <section>
+    <h2>4. Response codes</h2>
+    <table>
+      <thead><tr><th>Status</th><th>Meaning</th></tr></thead>
+      <tbody>
+        <tr><td>200</td><td>Request accepted and processed.</td></tr>
+        <tr><td>202</td><td>Request accepted for asynchronous processing.</td></tr>
+        <tr><td>400</td><td>Malformed request or invalid payload.</td></tr>
+        <tr><td>403</td><td>Key verification or host ownership failed.</td></tr>
+        <tr><td>422</td><td>URLs do not match the host or another validation error.</td></tr>
+        <tr><td>429</td><td>Rate limited; back off before retrying.</td></tr>
+      </tbody>
+    </table>
+    <p>Always treat a 200/202 as “submitted”, not “indexed”. Check Bing Webmaster Tools for actual crawl and index status.</p>
+  </section>
+
+  <section>
+    <h2>5. Operational advice</h2>
+    <ul>
+      <li>Submit only URLs you own and have actually changed or published.</li>
+      <li>Batch related updates, but avoid repeatedly submitting unchanged URLs.</li>
+      <li>If the response references a key or host problem, fix the key file and test again with a smaller batch.</li>
+      <li>Use an audit first: a page blocked by robots or marked <code>noindex</code> should not be the priority for submission.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Official links</h2>
+    <ul>
+      <li><a href="https://www.indexnow.org/">IndexNow — protocol overview</a></li>
+      <li><a href="https://www.indexnow.org/documentation">IndexNow documentation</a></li>
+      <li><a href="https://www.bing.com/webmasters">Bing Webmaster Tools</a></li>
+    </ul>
+  </section>
+</main>
+<footer class="site"><div class="wrap"><p><a href="index.html">← Back to home</a> · MIT licensed · <a href="https://www.1hzzc.com/">1号蜘蛛池</a></p></div></footer>
+</body>
+</html>
