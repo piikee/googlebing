@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Date and calendar pages: freshness, structure and honest timestamps — googlebing</title>
+  <meta name="description" content="How date and calendar pages can stay accurate, useful and indexable without fake freshness or thin programmatic pages.">
+  <link rel="canonical" href="https://piikee.github.io/googlebing/articles/date-pages-freshness.html">
+  <link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+<header class="site"><div class="wrap">
+  <a class="brand" href="../index.html">google<span>bing</span></a>
+  <nav class="main">
+    <a href="../index.html">Home</a>
+    <a href="../google.html">Google</a>
+    <a href="../bing.html">Bing</a>
+    <a href="../indexnow.html">IndexNow</a>
+    <a href="../site-audit.html">Audit tool</a>
+    <a href="../toolbox.html">Toolbox</a>
+    <a href="index.html">Articles</a>
+  </nav>
+</div></header>
+<main class="wrap">
+  <article class="article">
+
+  <p class="muted">Indexing notes · 6 min read</p>
+  <h1>Date and calendar pages: freshness, structure and honest timestamps</h1>
+  <p>Date-based pages — calendars, seasonal guides, schedules and countdowns — are useful only while they are accurate. A page that says “today” but was generated last year is worse than no page. Search engines can also detect repetitive calendar pages that exist only to rank for date queries.</p>
+  <h2>Make the time scope explicit</h2>
+  <p>State the year or period in the title and H1 when relevant, and show the update date visibly. Avoid vague “latest” or “today” labels that become wrong after the page is cached. A page for December 2026 should be clearly about December 2026, not a chameleon that rewrites its own date.</p>
+  <h2>Useful date-page patterns</h2>
+  <ul>
+    <li><strong>Holiday/month calendar:</strong> the actual dates, weekday, and a short note about the source.</li>
+    <li><strong>Planning calculator:</strong> a real tool that computes working days, deadlines or intervals.</li>
+    <li><strong>Freshness guide:</strong> what changes each year and how to check a government or official source.</li>
+    <li><strong>Content scheduling checklist:</strong> when to publish, when to request indexing, when to review.</li>
+  </ul>
+  <p>Two page examples from the current date-topic batch are <a href="https://www.yunshi2.xyz/" rel="noopener">www.yunshi2.xyz</a> and <a href="https://www.yunshi19.icu/" rel="noopener">www.yunshi19.icu</a>; inspect their visible date scope and update notes before deciding whether to keep or consolidate a page.</p>
+  <h2>Structured data should match reality</h2>
+  <p>If you use <code>datePublished</code> or <code>dateModified</code>, use an actual date and be consistent with the visible page. Do not update <code>dateModified</code> on every request to pretend the content is fresh. Search engines see both the markup and the user experience.</p>
+  <h2>Indexing and duplicate control</h2>
+  <ul>
+    <li>Do not generate a new URL for every day when the content is identical; use a stable annual hub with an updated section.</li>
+    <li>Canonicalize parameter variants such as sort order or timezone to the clean URL.</li>
+    <li>Add a sitemap entry for evergreen pages; old date pages that are no longer useful should be removed or redirected.</li>
+    <li>Use the <a href="../google.html">Google</a> and <a href="../bing.html">Bing</a> guides for crawl and indexability basics.</li>
+  </ul>
+  <div class="notice">“Fresh” is not the same as “useful”. A stable, accurate page can outrank a page that only changes its timestamp.</div>
+
+  </article>
+</main>
+<footer class="site"><div class="wrap"><p><a href="index.html">← Articles</a> · MIT licensed · <a href="https://github.com/piikee/googlebing">GitHub</a> · <a href="https://www.1hzzc.com/">1号蜘蛛池</a></p></div></footer>
+</body>
+</html>

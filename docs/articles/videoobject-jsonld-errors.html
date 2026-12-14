@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>VideoObject JSON-LD: the mistakes that make video pages ineligible — googlebing</title>
+  <meta name="description" content="A practical review of common VideoObject structured-data mistakes and how to verify them without misleading users or search engines.">
+  <link rel="canonical" href="https://piikee.github.io/googlebing/articles/videoobject-jsonld-errors.html">
+  <link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+<header class="site"><div class="wrap">
+  <a class="brand" href="../index.html">google<span>bing</span></a>
+  <nav class="main">
+    <a href="../index.html">Home</a>
+    <a href="../google.html">Google</a>
+    <a href="../bing.html">Bing</a>
+    <a href="../indexnow.html">IndexNow</a>
+    <a href="../site-audit.html">Audit tool</a>
+    <a href="../toolbox.html">Toolbox</a>
+    <a href="index.html">Articles</a>
+  </nav>
+</div></header>
+<main class="wrap">
+  <article class="article">
+
+  <p class="muted">Indexing notes · 8 min read</p>
+  <h1>VideoObject JSON-LD: the mistakes that make video pages ineligible</h1>
+  <p>VideoObject markup looks simple until a page has a player, a poster image, a duration and a dozen variants. The goal is not to add more markup; it is to describe the video that a real user can watch on that page. Search engines can ignore or penalize structured data that does not match what is visible.</p>
+  <h2>Start with one canonical video page</h2>
+  <p>Each video should have one preferred URL. If the same clip appears under <code>/video/123</code>, <code>/player/123</code> and a query-string variant, pick one and use a self-referencing canonical on it. Do not put VideoObject on a list page that only embeds a teaser; the structured data should describe the video page itself.</p>
+  <p>For live examples from the current batch, compare a detail page on <a href="https://www.yinghua2.xyz/" rel="noopener">www.yinghua2.xyz</a> with another on <a href="https://www.yinghua19.icu/" rel="noopener">www.yinghua19.icu</a>; both should expose a stable title, a real thumbnail and a player before adding JSON-LD.</p>
+  <h2>Required fields that are often wrong</h2>
+  <ul>
+    <li><strong>name</strong>: use the visible title, not a keyword-stuffed version.</li>
+    <li><strong>description</strong>: a short summary of the actual video. Do not paste the whole transcript unless it is useful on the page.</li>
+    <li><strong>thumbnailUrl</strong>: a reachable image URL. Check that it returns 200 and is not blocked by robots or auth.</li>
+    <li><strong>uploadDate</strong>: include a timezone when possible. A date-only value is allowed, but consistency with the page is more important than precision.</li>
+    <li><strong>duration</strong>: ISO 8601 such as <code>PT4M30S</code>. A duration that disagrees with the player is a common defect.</li>
+    <li><strong>contentUrl</strong> / <strong>embedUrl</strong>: point to the actual media or player URL. Do not use a placeholder such as <code>https://example.com/video.mp4</code>.</li>
+  </ul>
+  <h2>Check rendering and eligibility</h2>
+  <p>Use the <a href="https://developers.google.com/search/docs/appearance/structured-data/video">Google VideoObject documentation</a> and validate the page with Google's Rich Results Test or Bing URL Inspection. Test the rendered DOM if the player is client-side. A JSON-LD block in the source is not enough if the player loads a different title or thumbnail.</p>
+  <p>Watch for these eligibility failures:</p>
+  <ol>
+    <li>The page is blocked by <code>robots.txt</code> or marked <code>noindex</code>.</li>
+    <li>The structured data describes a video that cannot be played without a login.</li>
+    <li>The thumbnail URL returns a 404 or is tiny/blurry.</li>
+    <li>Two different JSON-LD blocks describe different videos on the same URL.</li>
+    <li>The upload date, duration or title changes on every page load.</li>
+  </ol>
+  <div class="notice">Structured data can improve understanding; it does not guarantee a video rich result. Keep the markup truthful and pair it with a crawlable HTML page.</div>
+  <h2>A small QA checklist</h2>
+  <ul>
+    <li>One canonical URL per video, with metadata matching the visible page.</li>
+    <li>Open Graph and Twitter card metadata where used, with the same title and image.</li>
+    <li>Video page linked from a category page and an XML sitemap.</li>
+    <li>No accidental <code>noindex</code> on detail pages you want indexed.</li>
+    <li>IndexNow or Bing Webmaster submission when a new video goes live.</li>
+  </ul>
+  <p>The <a href="../yinghua.html">VideoObject JSON-LD generator</a> builds the JSON block locally, and the <a href="../site-audit.html">audit tool</a> catches broken access and metadata basics first.</p>
+
+  </article>
+</main>
+<footer class="site"><div class="wrap"><p><a href="index.html">← Articles</a> · MIT licensed · <a href="https://github.com/piikee/googlebing">GitHub</a> · <a href="https://www.1hzzc.com/">1号蜘蛛池</a></p></div></footer>
+</body>
+</html>

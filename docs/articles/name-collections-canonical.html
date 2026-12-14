@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Name collections and canonical tags: consolidating overlapping pages — googlebing</title>
+  <meta name="description" content="A practical approach to overlapping naming collections, canonical URLs and internal links when you cannot delete every old page.">
+  <link rel="canonical" href="https://piikee.github.io/googlebing/articles/name-collections-canonical.html">
+  <link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+<header class="site"><div class="wrap">
+  <a class="brand" href="../index.html">google<span>bing</span></a>
+  <nav class="main">
+    <a href="../index.html">Home</a>
+    <a href="../google.html">Google</a>
+    <a href="../bing.html">Bing</a>
+    <a href="../indexnow.html">IndexNow</a>
+    <a href="../site-audit.html">Audit tool</a>
+    <a href="../toolbox.html">Toolbox</a>
+    <a href="index.html">Articles</a>
+  </nav>
+</div></header>
+<main class="wrap">
+  <article class="article">
+
+  <p class="muted">Indexing notes · 6 min read</p>
+  <h1>Name collections and canonical tags: consolidating overlapping pages</h1>
+  <p>Naming collections naturally overlap: “names for a girl”, “soft-sounding names” and “names with the character 安” may share half their entries. When several URLs cover the same intent, search engines have to decide which one to show. Canonical tags and internal links can make that decision easier.</p>
+  <h2>Decide which URL should win</h2>
+  <p>Pick the page with the strongest combination of clear intent, original explanation and internal links. Keep it as the canonical target. If two pages serve clearly different intents — for example, a character guide and a name-collection guide — they can both stand; check whether each has content the other does not.</p>
+  <h2>Canonical is a hint, not a command</h2>
+  <p>A canonical tag says which URL you prefer. It does not prevent a different URL from being crawled or indexed if other signals disagree. Make the signals consistent:</p>
+  <ul>
+    <li>Internal links should point to the canonical URL.</li>
+    <li>The canonical page should be in the sitemap; non-canonical duplicates generally should not be.</li>
+    <li>Redirect permanently moved pages with 301 rather than relying on canonical alone.</li>
+    <li>Keep the title and main content on the canonical page distinctly useful.</li>
+  </ul>
+  <p>When reviewing a batch, use representative pages such as <a href="https://www.quming3.xyz/" rel="noopener">www.quming3.xyz</a> and <a href="https://www.quming18.icu/" rel="noopener">www.quming18.icu</a> to check that each URL has a clear self-canonical or a deliberate canonical target, and that the target exists and returns 200.</p>
+  <h2>What not to do</h2>
+  <ul>
+    <li>Do not canonicalize every collection to the homepage.</li>
+    <li>Do not leave a 200 page with a canonical to a 404.</li>
+    <li>Do not add <code>noindex</code> to a canonical target.</li>
+    <li>Do not rely on JavaScript to insert a canonical after a long delay; keep it in the initial HTML.</li>
+  </ul>
+  <div class="notice">Consolidation is not an excuse to delete useful pages. Merge the content that adds value, then retire only the duplicates.</div>
+  <h2>Verify</h2>
+  <p>Use the <a href="../site-audit.html">audit tool</a> to check canonical presence and status codes, then inspect a sample in Search Console URL Inspection and Bing Webmaster Tools. Verify that the canonical URL is indexable and that the duplicate returns the expected status.</p>
+
+  </article>
+</main>
+<footer class="site"><div class="wrap"><p><a href="index.html">← Articles</a> · MIT licensed · <a href="https://github.com/piikee/googlebing">GitHub</a> · <a href="https://www.1hzzc.com/">1号蜘蛛池</a></p></div></footer>
+</body>
+</html>

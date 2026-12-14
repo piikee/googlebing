@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>A practical content review schedule for new domains — googlebing</title>
+  <meta name="description" content="A simple schedule for checking crawl, indexing and content quality after launching pages on a new domain.">
+  <link rel="canonical" href="https://piikee.github.io/googlebing/articles/content-review-schedule.html">
+  <link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+<header class="site"><div class="wrap">
+  <a class="brand" href="../index.html">google<span>bing</span></a>
+  <nav class="main">
+    <a href="../index.html">Home</a>
+    <a href="../google.html">Google</a>
+    <a href="../bing.html">Bing</a>
+    <a href="../indexnow.html">IndexNow</a>
+    <a href="../site-audit.html">Audit tool</a>
+    <a href="../toolbox.html">Toolbox</a>
+    <a href="index.html">Articles</a>
+  </nav>
+</div></header>
+<main class="wrap">
+  <article class="article">
+
+  <p class="muted">Indexing notes · 6 min read</p>
+  <h1>A practical content review schedule for new domains</h1>
+  <p>New domains need time to be discovered, crawled and evaluated. The mistake is checking too often and changing too much at once. A calendar-based review is calmer and gives you cleaner evidence.</p>
+  <h2>Days 0–2: technical baseline</h2>
+  <ul>
+    <li>Verify DNS, HTTPS and the default 200 page.</li>
+    <li>Check robots.txt and sitemap.xml; remove accidental <code>noindex</code>.</li>
+    <li>Confirm the canonical URL and internal links.</li>
+    <li>Submit the sitemap in Search Console and Bing Webmaster Tools if this is a new verified property.</li>
+  </ul>
+  <h2>Days 3–7: discovery</h2>
+  <p>Look for crawl activity rather than immediate indexing. Google may show “Discovered” or “Crawled” before “Indexed”. Bing may take a different path. Record the date you first see bot activity; this is more useful than refreshing the report hourly.</p>
+  <h2>Days 8–14: quality and consolidation</h2>
+  <p>Now review the pages that have not been indexed. Are they thin, duplicate, blocked, canonicalized elsewhere or lacking internal links? Fix one clear issue at a time. If two pages compete for the same intent, consolidate them instead of publishing a third variant.</p>
+  <h2>Days 15–30: evergreen check</h2>
+  <p>Review titles, content depth and internal links for pages that have impressions but low clicks. Do not rewrite everything. Update pages where facts or dates have changed, and use the date tool to schedule the next review.</p>
+  <p>For a concrete scheduling example, look at <a href="https://www.yunshi3.xyz/" rel="noopener">www.yunshi3.xyz</a> and <a href="https://www.yunshi18.icu/" rel="noopener">www.yunshi18.icu</a>, then compare their visible scope with the dates in their metadata and sitemap entries.</p>
+  <h2>What not to do</h2>
+  <ul>
+    <li>Do not resubmit unchanged URLs every day.</li>
+    <li>Do not change canonicals repeatedly; pick a target and make links consistent.</li>
+    <li>Do not judge a new domain by one day of traffic.</li>
+    <li>Do not add a new hostname when you really need better content on the existing one.</li>
+  </ul>
+  <div class="notice">Use <a href="../site-audit.html">the audit tool</a> before every review to rule out a technical problem, and use <a href="../indexnow.html">IndexNow</a> when content actually changes.</div>
+
+  </article>
+</main>
+<footer class="site"><div class="wrap"><p><a href="index.html">← Articles</a> · MIT licensed · <a href="https://github.com/piikee/googlebing">GitHub</a> · <a href="https://www.1hzzc.com/">1号蜘蛛池</a></p></div></footer>
+</body>
+</html>

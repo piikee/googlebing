@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Software version pages: handling updates without duplicate indexed pages — googlebing</title>
+  <meta name="description" content="How to manage latest versus version-specific software pages, redirects, canonicals and IndexNow updates.">
+  <link rel="canonical" href="https://piikee.github.io/googlebing/articles/software-version-pages.html">
+  <link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+<header class="site"><div class="wrap">
+  <a class="brand" href="../index.html">google<span>bing</span></a>
+  <nav class="main">
+    <a href="../index.html">Home</a>
+    <a href="../google.html">Google</a>
+    <a href="../bing.html">Bing</a>
+    <a href="../indexnow.html">IndexNow</a>
+    <a href="../site-audit.html">Audit tool</a>
+    <a href="../toolbox.html">Toolbox</a>
+    <a href="index.html">Articles</a>
+  </nav>
+</div></header>
+<main class="wrap">
+  <article class="article">
+
+  <p class="muted">Indexing notes · 6 min read</p>
+  <h1>Software version pages: handling updates without duplicate indexed pages</h1>
+  <p>A software download site naturally accumulates old version pages. If every release gets a new URL with nearly identical text, the site can end up with hundreds of competing pages. Decide early what each URL represents.</p>
+  <h2>Choose a URL model</h2>
+  <table>
+    <thead><tr><th>Model</th><th>Good for</th><th>Watch out for</th></tr></thead>
+    <tbody>
+      <tr><td>Stable <code>/download/app</code></td><td>Most users; latest release</td><td>History may be lost</td></tr>
+      <tr><td>Version <code>/download/app/1.2.3</code></td><td>Archives, reproducibility</td><td>Thin duplicates if content is copied</td></tr>
+      <tr><td>Release notes</td><td>Changes and fixes</td><td>Not a substitute for a download page</td></tr>
+    </tbody>
+  </table>
+  <p>A practical pattern is a stable latest page plus a release archive where each version has a unique note, checksum and date. If you use version URLs, link old versions from the archive but mark clearly which versions are supported. Inspect examples such as <a href="https://www.download03.xyz/" rel="noopener">www.download03.xyz</a> and <a href="https://www.download18.icu/" rel="noopener">www.download18.icu</a> for how version and date are presented.</p>
+  <h2>Update without creating duplicates</h2>
+  <ul>
+    <li>Update the stable page in place when only the version changes; keep the URL stable.</li>
+    <li>Use 301 redirects for renamed slugs.</li>
+    <li>When an old version is removed, return 410 or redirect to the archive, not a soft 404.</li>
+    <li>Update the sitemap only for URLs that remain useful and indexable.</li>
+    <li>Use <a href="../indexnow.html">IndexNow</a> after a meaningful release page update; do not ping daily for unchanged pages.</li>
+  </ul>
+  <h2>Content that makes a version page worth indexing</h2>
+  <p>At minimum: release date, version, operating systems, checksum, changes, known issues and an official source link. Add an “upgrade notes” paragraph when users need migration steps. Avoid the same marketing paragraph on dozens of versions.</p>
+  <div class="notice">Keep the file name and displayed version consistent. Search engines and users both notice when a page says “latest” but the download is an older build.</div>
+
+  </article>
+</main>
+<footer class="site"><div class="wrap"><p><a href="index.html">← Articles</a> · MIT licensed · <a href="https://github.com/piikee/googlebing">GitHub</a> · <a href="https://www.1hzzc.com/">1号蜘蛛池</a></p></div></footer>
+</body>
+</html>

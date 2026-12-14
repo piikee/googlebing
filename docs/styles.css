@@ -76,6 +76,12 @@ footer.site a { color: var(--muted); }
 .checklist label { display: flex; gap: 9px; align-items: flex-start; padding: 7px 0; border-bottom: 1px dashed var(--line); }
 .checklist label:last-child { border-bottom: 0; }
 .checklist input { margin-top: 4px; flex: 0 0 auto; }
+.article { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: clamp(20px, 4vw, 42px); margin: 30px 0 20px; }
+.article h1 { font-size: clamp(28px, 4vw, 40px); line-height: 1.2; letter-spacing: -0.03em; margin: 0 0 18px; }
+.article h2 { font-size: 23px; margin-top: 32px; }
+.article p, .article li { font-size: 16px; }
+.article .notice { margin: 20px 0; }
+.article table { margin: 18px 0 24px; }
 @media (max-width: 640px) {
   header.site .wrap { padding: 12px 0; }
   .hero { padding-top: 38px; }

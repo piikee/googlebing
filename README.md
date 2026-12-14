@@ -86,6 +86,21 @@ python scripts/gbindex.py indexnow --host HOST [--key KEY]
   --dry-run
 ```
 
+## Articles
+
+Ten practical field notes live under [`docs/articles/`](docs/articles/):
+
+- [VideoObject JSON-LD mistakes](docs/articles/videoobject-jsonld-errors.html)
+- [Video pagination and canonical tags](docs/articles/video-pagination-canonical.html)
+- [Naming content without thin pages](docs/articles/naming-content-without-thin-pages.html)
+- [Name collections and canonical tags](docs/articles/name-collections-canonical.html)
+- [Date pages and freshness](docs/articles/date-pages-freshness.html)
+- [Content review schedule](docs/articles/content-review-schedule.html)
+- [Download checksum trust](docs/articles/download-checksum-trust.html)
+- [Software version pages](docs/articles/software-version-pages.html)
+- [Software directory thin pages](docs/articles/software-directory-thin-pages.html)
+- [Open-source license content](docs/articles/open-source-license-content.html)
+
 ## Browser toolbox
 
 Five small client-side tools are published under `docs/`:
@@ -96,7 +111,7 @@ Five small client-side tools are published under `docs/`:
 - [SHA-256 file verifier](docs/download.html) — hash a local file and compare a checksum
 - [Software selection checklist](docs/softhub.html) — score a software candidate
 
-Every documentation page includes a small, transparent “Related sites” section with one or two related domain links from the current batch. The project intentionally does not publish bulk outbound link lists (currently 11 pages, 2 links per page, 22 links total).
+Every documentation page includes a small, transparent “Related sites” section with one or two related domain links from the current batch. The project intentionally does not publish bulk outbound link lists (currently 22 pages, 2 links per page, 44 links total).
 
 ## Documentation site
 

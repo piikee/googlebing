@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Download pages that build trust: version, source, checksum and crawlable metadata — googlebing</title>
+  <meta name="description" content="A practical guide to download page trust signals, SHA-256 checksums and metadata that helps users and search engines.">
+  <link rel="canonical" href="https://piikee.github.io/googlebing/articles/download-checksum-trust.html">
+  <link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+<header class="site"><div class="wrap">
+  <a class="brand" href="../index.html">google<span>bing</span></a>
+  <nav class="main">
+    <a href="../index.html">Home</a>
+    <a href="../google.html">Google</a>
+    <a href="../bing.html">Bing</a>
+    <a href="../indexnow.html">IndexNow</a>
+    <a href="../site-audit.html">Audit tool</a>
+    <a href="../toolbox.html">Toolbox</a>
+    <a href="index.html">Articles</a>
+  </nav>
+</div></header>
+<main class="wrap">
+  <article class="article">
+
+  <p class="muted">Indexing notes · 7 min read</p>
+  <h1>Download pages that build trust: version, source, checksum and crawlable metadata</h1>
+  <p>A download page is a trust document. Users want to know what they are downloading, where it came from, which version it is and how to verify it. Search engines likewise benefit from clear, unique pages instead of hundreds of near-identical “download” templates.</p>
+  <h2>Publish the facts users need</h2>
+  <ul>
+    <li>Software name and exact version.</li>
+    <li>Release date and supported operating systems.</li>
+    <li>Official source / vendor and license.</li>
+    <li>File size and file type.</li>
+    <li>SHA-256 checksum and, where available, a signature or release note link.</li>
+    <li>Installation / uninstall / rollback notes.</li>
+  </ul>
+  <h2>Version pages vs one “latest” page</h2>
+  <p>A single stable “latest” page is easy to link, but version-specific pages often match specific queries and preserve history. The clean approach is to keep a <strong>latest</strong> page that always points to the current release and, if you publish version pages, give each a clear canonical, a unique title and a note about whether it is still maintained.</p>
+  <p>For page-structure review, compare <a href="https://www.download02.xyz/" rel="noopener">www.download02.xyz</a> and <a href="https://www.download19.icu/" rel="noopener">www.download19.icu</a>. Check whether the version/date/checksum are visible on the page, not only in a JavaScript modal.</p>
+  <h2>Checksum workflow</h2>
+  <pre><code># vendor publishes:
+sha256: 0123...cdef  product-1.2.3.zip
+
+# user verifies locally:
+sha256sum product-1.2.3.zip</code></pre>
+  <p>Show a short verification instruction on the page and link to an official source. The <a href="../download.html">SHA-256 verifier</a> can hash a local file entirely in the browser, but it only compares against a checksum the user supplies. Make it clear that a checksum from an untrusted mirror proves nothing.</p>
+  <h2>Trust and indexing checklist</h2>
+  <ul>
+    <li>No fake “verified safe” badges; say what verification was actually performed.</li>
+    <li>Use HTTPS and a clear file name; avoid deceptive download buttons.</li>
+    <li>Provide a canonical URL and avoid duplicate pages for every referral parameter.</li>
+    <li>Keep a text description of the file; a page containing only a link is thin.</li>
+    <li>Use <a href="../bing.html">Bing Webmaster Tools</a> and Search Console to monitor crawl errors after release pages change.</li>
+  </ul>
+  <div class="notice warn">Do not encourage users to disable Defender/SmartScreen. If a binary is unsigned, say so and explain the risk.</div>
+
+  </article>
+</main>
+<footer class="site"><div class="wrap"><p><a href="index.html">← Articles</a> · MIT licensed · <a href="https://github.com/piikee/googlebing">GitHub</a> · <a href="https://www.1hzzc.com/">1号蜘蛛池</a></p></div></footer>
+</body>
+</html>
